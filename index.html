@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IPNOTEC STUDIOS</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@200;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --v: #8F00F0; --i: #4B0082; --b: #00B0F0; --g: #45DE10;
+  --y: #FFF000; --o: #FF6900; --r: #FF000F;
+  --bg: #050508; --surface: #0d0d15; --card: #12121e;
+  --border: rgba(143,0,240,0.25);
+  --glow: 0 0 20px rgba(143,0,240,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Exo 2',sans-serif}
+
+/* APP SHELL */
+#app{
+  width:100%;max-width:430px;height:100vh;
+  margin:0 auto;background:var(--bg);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+/* SCREENS */
+.screen{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:flex}
+
+/* ── SPLASH ── */
+#splash{
+  background:var(--bg);
+  align-items:center;justify-content:center;
+  gap:0;
+}
+.splash-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(143,0,240,0.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(143,0,240,0.07) 1px,transparent 1px);
+  background-size:40px 40px;
+  animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:40px 40px}}
+.splash-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sp{position:absolute;border-radius:50%;animation:rise 8s infinite linear}
+@keyframes rise{0%{transform:translateY(110vh) scale(.3);opacity:0}40%{opacity:.9}100%{transform:translateY(-10vh) scale(1.2);opacity:0}}
+.splash-logo{
+  position:relative;z-index:2;
+  font-family:'Orbitron',sans-serif;
+  font-size:3rem;font-weight:900;
+  letter-spacing:6px;
+  background:linear-gradient(135deg,var(--v),var(--b),var(--g));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:logoPulse 2s infinite alternate;
+  text-align:center;line-height:1;
+}
+@keyframes logoPulse{0%{filter:drop-shadow(0 0 8px var(--v))}100%{filter:drop-shadow(0 0 25px var(--b))}}
+.splash-sub{
+  position:relative;z-index:2;
+  font-size:.7rem;letter-spacing:5px;color:var(--b);
+  margin-top:.5rem;text-align:center;
+  font-family:'Orbitron',sans-serif;
+}
+.splash-tagline{
+  position:relative;z-index:2;
+  font-size:1rem;color:rgba(255,255,255,.6);
+  margin:1.5rem 0 2.5rem;text-align:center;letter-spacing:1px;
+}
+.splash-btn{
+  position:relative;z-index:2;
+  background:linear-gradient(135deg,var(--v),var(--b));
+  border:none;color:#fff;
+  padding:1rem 2.5rem;border-radius:50px;
+  font-family:'Orbitron',sans-serif;font-size:.85rem;
+  letter-spacing:3px;cursor:pointer;
+  box-shadow:0 0 30px rgba(143,0,240,.5);
+  animation:btnPulse 2s infinite alternate;
+  transition:transform .2s;
+}
+.splash-btn:active{transform:scale(.95)}
+@keyframes btnPulse{0%{box-shadow:0 0 20px rgba(143,0,240,.4)}100%{box-shadow:0 0 40px rgba(0,176,240,.6)}}
+
+/* VIBGYOR BAR */
+.vbar{
+  height:4px;width:100%;flex-shrink:0;
+  background:linear-gradient(90deg,var(--v),var(--i),var(--b),var(--g),var(--y),var(--o),var(--r));
+}
+
+/* ── ROLE SELECT ── */
+#roleSelect{background:var(--bg);padding:2rem 1.5rem}
+.role-header{text-align:center;margin-bottom:2rem}
+.role-header h2{
+  font-family:'Orbitron',sans-serif;font-size:1.3rem;
+  letter-spacing:3px;color:var(--v);
+  text-shadow:0 0 15px rgba(143,0,240,.5);
+}
+.role-header p{color:rgba(255,255,255,.5);font-size:.85rem;margin-top:.5rem}
+.role-cards{display:flex;flex-direction:column;gap:1rem}
+.role-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem;
+  display:flex;align-items:center;gap:1.2rem;
+  cursor:pointer;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.role-card::before{
+  content:'';position:absolute;top:0;left:0;
+  width:4px;height:100%;
+  background:var(--rc,var(--v));
+}
+.role-card:active{transform:scale(.97)}
+.role-card:hover{border-color:var(--rc,var(--v));box-shadow:0 0 20px rgba(143,0,240,.2)}
+.role-icon{
+  width:54px;height:54px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  background:rgba(143,0,240,.15);
+  color:var(--rc,var(--v));
+  box-shadow:0 0 15px rgba(143,0,240,.2);
+}
+.role-info h3{font-size:1rem;font-weight:700;color:#fff;margin-bottom:.3rem}
+.role-info p{font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.4}
+.role-arrow{margin-left:auto;color:var(--rc,var(--v));font-size:1rem}
+
+/* ── ONBOARDING ── */
+#onboarding{background:var(--bg)}
+.ob-header{
+  padding:1.2rem 1.5rem;display:flex;
+  align-items:center;gap:1rem;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.back-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--v);width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.9rem;flex-shrink:0;
+}
+.ob-header h2{
+  font-family:'Orbitron',sans-serif;font-size:1rem;
+  letter-spacing:2px;color:#fff;flex:1;text-align:center;
+}
+.ob-role-badge{
+  font-size:.65rem;letter-spacing:1px;
+  padding:.3rem .8rem;border-radius:20px;
+  font-weight:700;flex-shrink:0;
+}
+.ob-progress{height:3px;background:rgba(255,255,255,.1);flex-shrink:0}
+.ob-progress-fill{height:100%;background:linear-gradient(90deg,var(--v),var(--b));transition:width .4s}
+.ob-body{flex:1;padding:1.5rem;overflow-y:auto;scrollbar-width:none}
+.ob-step{display:none}
+.ob-step.active{display:block}
+.ob-step h3{
+  font-family:'Orbitron',sans-serif;font-size:1rem;
+  color:var(--v);margin-bottom:.3rem;letter-spacing:1px;
+}
+.ob-step p{font-size:.82rem;color:rgba(255,255,255,.5);margin-bottom:1.5rem}
+.field{margin-bottom:1.2rem}
+.field label{
+  display:block;font-size:.75rem;letter-spacing:2px;
+  color:var(--b);margin-bottom:.5rem;font-weight:600;
+}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--card);
+  border:1px solid var(--border);border-radius:10px;
+  padding:.85rem 1rem;color:#fff;font-size:.9rem;
+  font-family:'Exo 2',sans-serif;transition:all .3s;
+  -webkit-appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--v);
+  box-shadow:0 0 15px rgba(143,0,240,.3);
+}
+.field select option{background:#1a1a2e}
+.field textarea{resize:none;min-height:80px}
+.ob-footer{
+  padding:1rem 1.5rem;border-top:1px solid var(--border);
+  background:var(--surface);flex-shrink:0;
+}
+.ob-btn{
+  width:100%;padding:1rem;border:none;border-radius:14px;
+  font-family:'Orbitron',sans-serif;font-size:.85rem;
+  letter-spacing:2px;cursor:pointer;font-weight:700;
+  transition:all .3s;
+  background:linear-gradient(135deg,var(--v),var(--b));
+  color:#fff;box-shadow:0 0 20px rgba(143,0,240,.3);
+}
+.ob-btn:active{transform:scale(.98)}
+
+/* ── MAIN DASHBOARD ── */
+#dashboard{background:var(--bg);flex-direction:column}
+.dash-header{
+  padding:1.2rem 1.5rem .8rem;background:var(--surface);
+  border-bottom:1px solid var(--border);flex-shrink:0;
+}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.dash-logo{
+  font-family:'Orbitron',sans-serif;font-size:1.1rem;
+  letter-spacing:3px;color:var(--v);
+  text-shadow:0 0 10px rgba(143,0,240,.4);
+}
+.dash-avatar{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--v),var(--b));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;color:#fff;cursor:pointer;
+}
+.dash-tabs{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.dash-tabs::-webkit-scrollbar{display:none}
+.dtab{
+  flex-shrink:0;padding:.45rem 1rem;border-radius:20px;
+  border:1px solid var(--border);background:transparent;
+  color:rgba(255,255,255,.5);font-size:.75rem;letter-spacing:1px;
+  font-family:'Exo 2',sans-serif;cursor:pointer;transition:all .3s;
+}
+.dtab.active{background:var(--v);color:#fff;border-color:var(--v);box-shadow:0 0 10px rgba(143,0,240,.4)}
+.dash-content{flex:1;overflow-y:auto;scrollbar-width:none;padding:1.2rem 1.2rem 5rem}
+.dash-content::-webkit-scrollbar{display:none}
+
+/* TAB PANELS */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* SECTION LABEL */
+.sec-label{
+  font-family:'Orbitron',sans-serif;font-size:.65rem;
+  letter-spacing:3px;color:var(--b);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* HERO STAT CARDS */
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1rem;position:relative;overflow:hidden;
+}
+.stat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--sc1,var(--v)),var(--sc2,var(--b)));
+}
+.stat-val{
+  font-family:'Orbitron',sans-serif;font-size:1.4rem;
+  font-weight:700;color:#fff;
+}
+.stat-lbl{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:.2rem;letter-spacing:1px}
+.stat-icon{position:absolute;right:.8rem;top:.8rem;font-size:1.2rem;opacity:.3}
+
+/* MAP VIEW */
+.map-container{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;height:220px;position:relative;
+  overflow:hidden;margin-bottom:1.2rem;
+}
+.map-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(143,0,240,.15) 0%, transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(0,176,240,.1) 0%, transparent 35%),
+    radial-gradient(circle at 50% 50%, rgba(69,222,16,.05) 0%, transparent 50%);
+  background-color:#0a0a14;
+}
+.map-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(143,0,240,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(143,0,240,.08) 1px,transparent 1px);
+  background-size:30px 30px;
+}
+.map-roads{position:absolute;inset:0}
+.map-road{
+  position:absolute;background:rgba(255,255,255,.06);
+}
+.map-label{
+  position:absolute;top:.8rem;left:.8rem;
+  background:rgba(0,0,0,.7);border:1px solid var(--border);
+  border-radius:8px;padding:.4rem .8rem;
+  font-size:.7rem;letter-spacing:2px;color:var(--b);
+  font-family:'Orbitron',sans-serif;
+}
+.map-pin{
+  position:absolute;cursor:pointer;
+  transform:translate(-50%,-100%);
+  transition:transform .2s;
+}
+.map-pin:active{transform:translate(-50%,-100%) scale(1.2)}
+.pin-dot{
+  width:32px;height:32px;border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 15px rgba(0,0,0,.5);
+}
+.pin-dot i{transform:rotate(45deg);font-size:.8rem;color:#fff}
+.pin-pulse{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:32px;height:32px;border-radius:50%;
+  animation:pinPulse 2s infinite;
+}
+@keyframes pinPulse{
+  0%{box-shadow:0 0 0 0 rgba(143,0,240,.6);transform:translate(-50%,-50%) rotate(-45deg)}
+  70%{box-shadow:0 0 0 15px rgba(143,0,240,0);transform:translate(-50%,-50%) rotate(-45deg)}
+  100%{box-shadow:0 0 0 0 rgba(143,0,240,0);transform:translate(-50%,-50%) rotate(-45deg)}
+}
+.map-user{
+  position:absolute;bottom:30%;left:50%;
+  transform:translate(-50%,-50%);
+  width:14px;height:14px;border-radius:50%;
+  background:var(--b);
+  box-shadow:0 0 0 3px rgba(0,176,240,.3),0 0 0 6px rgba(0,176,240,.1);
+}
+
+/* SPACE CARDS */
+.space-cards{display:flex;flex-direction:column;gap:.9rem}
+.space-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;cursor:pointer;
+  transition:all .3s;
+}
+.space-card:active{transform:scale(.98)}
+.space-img{
+  height:130px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.space-img-label{
+  font-family:'Orbitron',sans-serif;font-size:.7rem;
+  letter-spacing:3px;color:rgba(255,255,255,.9);
+  text-shadow:0 0 10px rgba(143,0,240,.8);
+  z-index:2;position:relative;
+}
+.space-badge{
+  position:absolute;top:.7rem;right:.7rem;z-index:2;
+  font-size:.62rem;letter-spacing:1px;padding:.25rem .6rem;
+  border-radius:20px;font-weight:700;
+}
+.space-info{padding:1rem}
+.space-name{font-weight:700;font-size:.95rem;color:#fff;margin-bottom:.3rem}
+.space-meta{display:flex;gap:1rem;font-size:.75rem;color:rgba(255,255,255,.4)}
+.space-meta span{display:flex;align-items:center;gap:.3rem}
+.space-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--border);
+}
+.space-price{font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--v)}
+.bid-btn{
+  background:linear-gradient(135deg,var(--v),var(--b));
+  border:none;color:#fff;padding:.4rem .9rem;border-radius:20px;
+  font-size:.72rem;letter-spacing:1px;cursor:pointer;font-weight:700;
+  transition:all .2s;
+}
+.bid-btn:active{transform:scale(.95)}
+
+/* SERVICE CARDS (for providers) */
+.service-cards{display:flex;flex-direction:column;gap:.9rem}
+.svc-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.2rem;
+  position:relative;overflow:hidden;cursor:pointer;
+  transition:all .3s;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sc1),var(--sc2));
+}
+.svc-card:active{transform:scale(.98)}
+.svc-top{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+.svc-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.svc-title{font-weight:700;font-size:.95rem;color:#fff}
+.svc-subtitle{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.1rem}
+.svc-row{display:flex;align-items:center;justify-content:space-between}
+.svc-price{font-family:'Orbitron',sans-serif;font-size:.85rem;color:var(--v)}
+
+/* CALENDAR */
+.cal-container{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.2rem;margin-bottom:1.2rem;
+}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cal-nav button{
+  background:rgba(143,0,240,.15);border:1px solid var(--border);
+  color:var(--v);width:32px;height:32px;border-radius:10px;
+  cursor:pointer;font-size:.8rem;transition:all .2s;
+}
+.cal-nav button:active{transform:scale(.9)}
+.cal-month{font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;color:#fff}
+.cal-days-header{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:2px;margin-bottom:.4rem;
+}
+.cal-day-name{
+  text-align:center;font-size:.65rem;color:rgba(255,255,255,.3);
+  letter-spacing:1px;padding:.3rem 0;
+}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-day{
+  aspect-ratio:1;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;cursor:pointer;transition:all .2s;
+  position:relative;color:rgba(255,255,255,.5);
+  border:1px solid transparent;
+}
+.cal-day.empty{cursor:default}
+.cal-day.today{color:#fff;font-weight:700;border-color:var(--v)}
+.cal-day.available{color:#fff;background:rgba(69,222,16,.1);border-color:rgba(69,222,16,.3)}
+.cal-day.booked{color:rgba(255,255,255,.2);background:rgba(255,0,15,.08);cursor:not-allowed;border-color:rgba(255,0,15,.15)}
+.cal-day.selected{background:var(--v);color:#fff;box-shadow:0 0 10px rgba(143,0,240,.5);border-color:var(--v)}
+.cal-day.half-booked{background:rgba(255,105,0,.1);border-color:rgba(255,105,0,.3);color:#fff}
+.cal-day:not(.empty):not(.booked):hover{border-color:var(--v);color:#fff}
+.cal-legend{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:.4rem;font-size:.68rem;color:rgba(255,255,255,.4)}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* BLOCK SELECTOR */
+.block-selector{
+  display:grid;grid-template-columns:1fr 1fr;gap:.8rem;
+  margin-bottom:1rem;
+}
+.block-opt{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1rem;text-align:center;
+  cursor:pointer;transition:all .3s;
+}
+.block-opt.selected{
+  border-color:var(--v);background:rgba(143,0,240,.15);
+}
+.block-opt i{font-size:1.2rem;color:var(--v);margin-bottom:.4rem;display:block}
+.block-opt span{font-size:.78rem;color:#fff;display:block}
+.block-opt small{font-size:.65rem;color:rgba(255,255,255,.4)}
+
+/* BID MODAL */
+.modal-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(10px);
+  z-index:100;display:none;align-items:flex-end;
+  animation:fadeIn .3s;
+}
+.modal-overlay.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-sheet{
+  width:100%;background:var(--surface);
+  border-radius:24px 24px 0 0;
+  border-top:1px solid var(--border);
+  padding:1.5rem;max-height:85vh;overflow-y:auto;
+  animation:slideUp .35s cubic-bezier(.25,.46,.45,.94);
+  scrollbar-width:none;
+}
+.modal-sheet::-webkit-scrollbar{display:none}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{
+  width:40px;height:4px;background:rgba(255,255,255,.2);
+  border-radius:2px;margin:0 auto 1.5rem;
+}
+.modal-title{
+  font-family:'Orbitron',sans-serif;font-size:1rem;
+  letter-spacing:2px;color:#fff;margin-bottom:.3rem;
+}
+.modal-sub{font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:1.5rem}
+.bid-context{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:1rem;margin-bottom:1.2rem;
+}
+.bid-context-row{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.4rem}
+.bid-context-row:last-child{margin-bottom:0}
+.bid-label{color:rgba(255,255,255,.4)}
+.bid-value{color:#fff;font-weight:600}
+.bid-input-wrap{margin-bottom:1.2rem}
+.bid-input-label{
+  font-size:.7rem;letter-spacing:2px;color:var(--b);
+  margin-bottom:.5rem;display:block;
+}
+.bid-amount{display:flex;align-items:center;gap:.5rem}
+.bid-currency{
+  font-family:'Orbitron',sans-serif;font-size:1.2rem;
+  color:var(--v);font-weight:700;
+}
+.bid-input{
+  flex:1;background:var(--card);border:1px solid var(--v);
+  border-radius:10px;padding:.75rem 1rem;color:#fff;
+  font-family:'Orbitron',sans-serif;font-size:1.2rem;
+  font-weight:700;transition:all .3s;-webkit-appearance:none;
+}
+.bid-input:focus{outline:none;box-shadow:0 0 15px rgba(143,0,240,.4)}
+.bid-presets{display:flex;gap:.5rem;margin-top:.7rem}
+.bid-preset{
+  flex:1;padding:.5rem;background:rgba(143,0,240,.1);
+  border:1px solid var(--border);border-radius:8px;
+  color:rgba(255,255,255,.6);font-size:.72rem;cursor:pointer;
+  text-align:center;transition:all .2s;font-family:'Orbitron',sans-serif;
+}
+.bid-preset:active{background:rgba(143,0,240,.3)}
+.bid-note{margin-bottom:1.2rem}
+.bid-note textarea{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:.8rem;color:#fff;font-family:'Exo 2',sans-serif;
+  font-size:.85rem;resize:none;min-height:70px;transition:all .3s;
+}
+.bid-note textarea:focus{outline:none;border-color:var(--v);box-shadow:0 0 10px rgba(143,0,240,.3)}
+.bid-submit{
+  width:100%;padding:1rem;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--v),var(--b));
+  color:#fff;font-family:'Orbitron',sans-serif;font-size:.85rem;
+  letter-spacing:2px;cursor:pointer;font-weight:700;
+  box-shadow:0 0 20px rgba(143,0,240,.4);
+}
+.bid-submit:active{transform:scale(.98)}
+.close-modal{
+  position:absolute;top:1.2rem;right:1.5rem;
+  background:none;border:1px solid var(--border);
+  color:rgba(255,255,255,.5);width:32px;height:32px;
+  border-radius:50%;cursor:pointer;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* PROVIDER DASHBOARD */
+.prv-earnings{
+  background:linear-gradient(135deg,rgba(143,0,240,.2),rgba(0,176,240,.1));
+  border:1px solid var(--border);border-radius:16px;padding:1.5rem;
+  margin-bottom:1.2rem;text-align:center;
+}
+.prv-earn-val{
+  font-family:'Orbitron',sans-serif;font-size:2rem;
+  font-weight:900;color:#fff;
+  background:linear-gradient(90deg,var(--v),var(--b));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.prv-earn-lbl{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.3rem;letter-spacing:2px}
+.bids-list{display:flex;flex-direction:column;gap:.8rem}
+.bid-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1rem;
+}
+.bid-item-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.bid-item-name{font-weight:700;color:#fff;font-size:.9rem}
+.bid-item-amount{
+  font-family:'Orbitron',sans-serif;font-size:.9rem;color:var(--g);
+}
+.bid-item-meta{font-size:.75rem;color:rgba(255,255,255,.4);margin-bottom:.8rem}
+.bid-actions{display:flex;gap:.6rem}
+.bid-accept{
+  flex:1;padding:.5rem;border:none;border-radius:8px;
+  background:rgba(69,222,16,.2);border:1px solid rgba(69,222,16,.4);
+  color:var(--g);font-size:.75rem;font-weight:700;cursor:pointer;
+  letter-spacing:1px;
+}
+.bid-counter{
+  flex:1;padding:.5rem;border-radius:8px;
+  background:rgba(143,0,240,.2);border:1px solid rgba(143,0,240,.4);
+  color:var(--v);font-size:.75rem;font-weight:700;cursor:pointer;
+  letter-spacing:1px;
+}
+.bid-decline{
+  flex:1;padding:.5rem;border-radius:8px;
+  background:rgba(255,0,15,.1);border:1px solid rgba(255,0,15,.2);
+  color:var(--r);font-size:.75rem;font-weight:700;cursor:pointer;
+  letter-spacing:1px;
+}
+
+/* INVESTOR PANEL */
+.invest-hero{
+  background:linear-gradient(135deg,rgba(255,105,0,.15),rgba(255,0,15,.1));
+  border:1px solid rgba(255,105,0,.3);border-radius:16px;
+  padding:1.5rem;margin-bottom:1.2rem;text-align:center;
+}
+.invest-hero h3{
+  font-family:'Orbitron',sans-serif;font-size:1rem;color:var(--o);
+  margin-bottom:.5rem;letter-spacing:2px;
+}
+.invest-hero p{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.5}
+.invest-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+.invest-metric{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1rem;text-align:center;
+}
+.invest-val{font-family:'Orbitron',sans-serif;font-size:1.1rem;font-weight:700}
+.invest-lbl{font-size:.68rem;color:rgba(255,255,255,.4);margin-top:.2rem;letter-spacing:1px}
+.pipeline-list{display:flex;flex-direction:column;gap:.8rem}
+.pipeline-item{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.pipeline-icon{
+  width:40px;height:40px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.pipeline-info{flex:1}
+.pipeline-name{font-weight:700;font-size:.9rem;color:#fff;margin-bottom:.2rem}
+.pipeline-meta{font-size:.72rem;color:rgba(255,255,255,.4)}
+.pipeline-roi{
+  font-family:'Orbitron',sans-serif;font-size:.85rem;
+  font-weight:700;text-align:right;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;
+  background:var(--surface);border-top:1px solid var(--border);
+  display:flex;padding:.6rem 0 calc(.6rem + env(safe-area-inset-bottom));
+  z-index:50;
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  gap:.2rem;cursor:pointer;padding:.3rem 0;transition:all .2s;
+}
+.bnav-item i{font-size:1.1rem;color:rgba(255,255,255,.3);transition:all .2s}
+.bnav-item span{font-size:.58rem;letter-spacing:1px;color:rgba(255,255,255,.3);transition:all .2s}
+.bnav-item.active i,.bnav-item.active span{color:var(--v)}
+.bnav-item.active i{filter:drop-shadow(0 0 8px var(--v))}
+
+/* SUCCESS SCREEN */
+#success{
+  background:var(--bg);
+  align-items:center;justify-content:center;gap:1.5rem;padding:2rem;
+}
+.success-ring{
+  width:100px;height:100px;border-radius:50%;
+  border:3px solid var(--g);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;color:var(--g);
+  box-shadow:0 0 30px rgba(69,222,16,.4);
+  animation:successPop .5s cubic-bezier(.25,.46,.45,.94);
+}
+@keyframes successPop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{
+  font-family:'Orbitron',sans-serif;font-size:1.3rem;
+  color:#fff;text-align:center;letter-spacing:2px;
+}
+.success-sub{font-size:.85rem;color:rgba(255,255,255,.5);text-align:center;line-height:1.6}
+.success-btn{
+  background:linear-gradient(135deg,var(--v),var(--b));
+  border:none;color:#fff;padding:1rem 2.5rem;border-radius:50px;
+  font-family:'Orbitron',sans-serif;font-size:.85rem;
+  letter-spacing:2px;cursor:pointer;font-weight:700;
+  box-shadow:0 0 20px rgba(143,0,240,.4);
+}
+
+/* TOAST */
+.toast{
+  position:absolute;top:1rem;left:1rem;right:1rem;z-index:200;
+  background:var(--g);color:#000;border-radius:12px;
+  padding:.9rem 1.2rem;font-weight:700;font-size:.85rem;
+  display:none;align-items:center;gap:.8rem;
+  animation:toastSlide .3s;
+}
+.toast.error{background:var(--r);color:#fff}
+@keyframes toastSlide{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* TICKER */
+.ticker{
+  background:#000;border-top:1px solid rgba(143,0,240,.15);
+  height:28px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;
+}
+.ticker-inner{
+  white-space:nowrap;
+  animation:tick 20s linear infinite;
+  font-size:.62rem;letter-spacing:2px;
+  display:flex;gap:2rem;
+}
+@keyframes tick{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}  }
+.tick-item{display:inline-flex;align-items:center;gap:.5rem}
+
+/* MISC */
+.chip{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.25rem .7rem;border-radius:20px;
+  font-size:.65rem;letter-spacing:1px;font-weight:700;
+}
+.divider{height:1px;background:var(--border);margin:1rem 0}
+.empty-state{
+  text-align:center;padding:2.5rem 1.5rem;
+  color:rgba(255,255,255,.3);
+}
+.empty-state i{font-size:2.5rem;margin-bottom:.8rem;display:block;opacity:.3}
+.empty-state p{font-size:.85rem}
+
+/* Notification dot */
+.notif-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--r);position:absolute;top:0;right:0;
+  box-shadow:0 0 6px var(--r);
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="vbar"></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ═══════════════ SPLASH ═══════════════ -->
+  <div class="screen active" id="splash">
+    <div class="splash-grid"></div>
+    <div class="splash-particles" id="sparts"></div>
+    <div class="splash-logo">IPNOTEC<br>STUDIOS</div>
+    <div class="splash-sub">LUXURY CREATIVE HUB</div>
+    <div class="splash-tagline">IoT · Phoneless · Keyless · Paperless</div>
+    <button class="splash-btn" onclick="goTo('roleSelect')">ENTER THE FUTURE</button>
+  </div>
+
+  <!-- ═══════════════ ROLE SELECT ═══════════════ -->
+  <div class="screen" id="roleSelect">
+    <div style="padding:2rem 1.5rem 1rem;background:var(--surface);border-bottom:1px solid var(--border)">
+      <div style="font-family:'Orbitron',sans-serif;font-size:1.1rem;letter-spacing:3px;color:var(--v);margin-bottom:.3rem">WHO ARE YOU?</div>
+      <div style="font-size:.8rem;color:rgba(255,255,255,.4)">Choose your role to enter the ecosystem</div>
+    </div>
+    <div style="padding:1.5rem;flex:1;overflow-y:auto;scrollbar-width:none">
+      <div class="role-cards">
+        <div class="role-card" style="--rc:#00B0F0" onclick="selectRole('creator')">
+          <div class="role-icon" style="background:rgba(0,176,240,.15);color:#00B0F0"><i class="fas fa-paint-brush"></i></div>
+          <div class="role-info">
+            <h3>CREATOR / CLIENT</h3>
+            <p>Book studio spaces, discover services, place bids for sessions</p>
+          </div>
+          <div class="role-arrow" style="color:#00B0F0"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <div class="role-card" style="--rc:#45DE10" onclick="selectRole('space')">
+          <div class="role-icon" style="background:rgba(69,222,16,.15);color:#45DE10"><i class="fas fa-building"></i></div>
+          <div class="role-info">
+            <h3>SPACE OWNER</h3>
+            <p>List your property, set availability, review and counter bids</p>
+          </div>
+          <div class="role-arrow" style="color:#45DE10"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <div class="role-card" style="--rc:#FF6900" onclick="selectRole('provider')">
+          <div class="role-icon" style="background:rgba(255,105,0,.15);color:#FF6900"><i class="fas fa-tools"></i></div>
+          <div class="role-info">
+            <h3>SERVICE PROVIDER</h3>
+            <p>Offer podcast, production, merch and more. Manage your calendar</p>
+          </div>
+          <div class="role-arrow" style="color:#FF6900"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <div class="role-card" style="--rc:#FFF000" onclick="selectRole('investor')">
+          <div class="role-icon" style="background:rgba(255,240,0,.15);color:#FFF000"><i class="fas fa-chart-line"></i></div>
+          <div class="role-info">
+            <h3>INVESTOR / PARTNER</h3>
+            <p>View pipeline, ROI metrics, and partnership opportunities</p>
+          </div>
+          <div class="role-arrow" style="color:#FFF000"><i class="fas fa-chevron-right"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="ticker">
+      <div class="ticker-inner" id="ticker"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ONBOARDING ═══════════════ -->
+  <div class="screen" id="onboarding">
+    <div class="ob-header">
+      <button class="back-btn" onclick="goTo('roleSelect')"><i class="fas fa-arrow-left"></i></button>
+      <h2 id="ob-title">ONBOARDING</h2>
+      <div class="ob-role-badge" id="ob-badge"></div>
+    </div>
+    <div class="ob-progress"><div class="ob-progress-fill" id="ob-prog" style="width:33%"></div></div>
+    <div class="ob-body" id="ob-body"></div>
+    <div class="ob-footer">
+      <button class="ob-btn" id="ob-next-btn" onclick="obNext()">CONTINUE →</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ DASHBOARD ═══════════════ -->
+  <div class="screen" id="dashboard">
+    <div class="dash-header">
+      <div class="dash-top">
+        <div class="dash-logo">IPNOTEC</div>
+        <div style="display:flex;align-items:center;gap:.8rem">
+          <div style="position:relative">
+            <div style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:1rem;cursor:pointer" onclick="showToast('🔔 2 new bid updates!')"><i class="fas fa-bell"></i></div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="dash-avatar" id="dash-avatar">U</div>
+        </div>
+      </div>
+      <div class="dash-tabs" id="dash-tabs"></div>
+    </div>
+    <div class="dash-content" id="dash-content"></div>
+    <div class="bottom-nav" id="bottom-nav"></div>
+  </div>
+
+  <!-- ═══════════════ SUCCESS ═══════════════ -->
+  <div class="screen" id="success">
+    <div class="success-ring"><i class="fas fa-check"></i></div>
+    <div class="success-title" id="success-title">BID SUBMITTED!</div>
+    <div class="success-sub" id="success-sub">Your bid has been sent to the space owner.<br>You'll be notified when they respond.</div>
+    <button class="success-btn" onclick="goTo('dashboard')">BACK TO STUDIO</button>
+  </div>
+
+  <!-- BID MODAL -->
+  <div class="modal-overlay" id="bid-modal" onclick="closeBidModal(event)">
+    <div class="modal-sheet" style="position:relative">
+      <button class="close-modal" onclick="closeBidModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="bm-title">PLACE YOUR BID</div>
+      <div class="modal-sub" id="bm-sub">Negotiate for your ideal slot</div>
+      <div class="bid-context" id="bm-context"></div>
+      <div class="bid-input-wrap">
+        <span class="bid-input-label">YOUR OFFER (₹)</span>
+        <div class="bid-amount">
+          <span class="bid-currency">₹</span>
+          <input class="bid-input" type="number" id="bm-amount" placeholder="0">
+        </div>
+        <div class="bid-presets" id="bm-presets"></div>
+      </div>
+      <div class="bid-note">
+        <span class="bid-input-label">NOTE TO OWNER (OPTIONAL)</span>
+        <textarea placeholder="Tell them about your project..."></textarea>
+      </div>
+      <button class="bid-submit" onclick="submitBid()">SUBMIT BID →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+const STATE = {
+  role: null, step: 0, name: '',
+  calMonth: new Date().getMonth(), calYear: new Date().getFullYear(),
+  selectedDay: null, selectedBlock: 'half',
+  currentService: null, currentNav: 0, currentTab: 0
+};
+
+const ROLES = {
+  creator:  { label:'CREATOR',  color:'#00B0F0', badge:'bg:rgba(0,176,240,.2);color:#00B0F0' },
+  space:    { label:'OWNER',    color:'#45DE10', badge:'bg:rgba(69,222,16,.2);color:#45DE10' },
+  provider: { label:'PROVIDER', color:'#FF6900', badge:'bg:rgba(255,105,0,.2);color:#FF6900' },
+  investor: { label:'INVESTOR', color:'#FFF000', badge:'bg:rgba(255,240,0,.2);color:#FFF000' }
+};
+
+const SERVICES = [
+  { id:'pod', name:'Podcast Studio', icon:'fa-microphone-alt', sc1:'#8F00F0', sc2:'#00B0F0', base:1001, desc:'360° holographic podcasting' },
+  { id:'vp',  name:'Virtual Production', icon:'fa-film', sc1:'#FF6900', sc2:'#FF000F', base:3003, desc:'LED volume cinematic walls' },
+  { id:'jam', name:'Creative Jamming', icon:'fa-music', sc1:'#00B0F0', sc2:'#45DE10', base:5005, desc:'Collaborative innovation space' },
+  { id:'mer', name:'Merch Printing', icon:'fa-tshirt', sc1:'#45DE10', sc2:'#FFF000', base:10001, desc:'AR-enabled on-demand printing' },
+  { id:'net', name:'Networking Events', icon:'fa-users', sc1:'#FFF000', sc2:'#FF6900', base:50005, desc:'Exclusive innovator meetups' },
+  { id:'int', name:'Internship Program', icon:'fa-graduation-cap', sc1:'#FF000F', sc2:'#8F00F0', base:10001, desc:'Futuristic creative programs' }
+];
+
+const SPACES = [
+  { name:'Studio Alpha', type:'Podcast + Production', area:'2400 sq ft', rating:4.9, base:8000, avail:[3,5,6,10,12,14,18,20,22], booked:[1,2,8,15,23], half:[4,9,16], bg:'linear-gradient(135deg,#1a0033,#00102a)', color:'#8F00F0' },
+  { name:'The Vault', type:'Creative Jamming', area:'1800 sq ft', rating:4.7, base:5500, avail:[4,7,11,13,17,19,21,25,27], booked:[2,6,16,24], half:[8,18], bg:'linear-gradient(135deg,#001a00,#00101a)', color:'#45DE10' },
+  { name:'Neon Lounge', type:'Events + Networking', area:'3200 sq ft', rating:5.0, base:15000, avail:[5,8,9,13,15,20,22,26,28], booked:[3,10,17,25], half:[6,14], bg:'linear-gradient(135deg,#1a0800,#1a001a)', color:'#FF6900' }
+];
+
+const SAMPLE_BIDS = [
+  { creator:'Arjun S.', service:'Podcast Studio', date:'Mar 15', block:'Full Day', amount:9500, base:8000 },
+  { creator:'Priya K.', service:'Virtual Production', date:'Mar 17', block:'Half Day', amount:4500, base:5000 },
+  { creator:'Rahul M.', service:'Networking Event', date:'Mar 20', block:'Full Day', amount:12000, base:15000 }
+];
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS   = ['S','M','T','W','T','F','S'];
+
+// ══════════════════════════════════════════
+// NAV
+// ══════════════════════════════════════════
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showToast(msg, err=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast' + (err?' error':'');
+  t.style.display = 'flex';
+  setTimeout(() => t.style.display = 'none', 2800);
+}
+
+// ══════════════════════════════════════════
+// SPLASH PARTICLES
+// ══════════════════════════════════════════
+(function() {
+  const colors = ['#8F00F0','#00B0F0','#45DE10','#FFF000','#FF6900','#FF000F'];
+  const c = document.getElementById('sparts');
+  for (let i=0; i<40; i++) {
+    const p = document.createElement('div'); p.className = 'sp';
+    const s = Math.random()*5+2;
+    p.style.cssText = `width:${s}px;height:${s}px;border-radius:50%;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*8}s;
+      animation-duration:${6+Math.random()*6}s;opacity:.8`;
+    c.appendChild(p);
+  }
+
+  // Ticker
+  const items = ['IPNOTEC STUDIOS','IOT ECOSYSTEM','PHONELESS','KEYLESS','PAPERLESS','VIBGYOR','QNX SMARTWATCH','CLUBICLES','FUTURE NETWORKING'];
+  const colors2 = ['#8F00F0','#4B0082','#00B0F0','#45DE10','#FFF000','#FF6900','#FF000F','#8F00F0','#00B0F0'];
+  const tk = document.getElementById('ticker');
+  items.forEach((it,i) => {
+    tk.innerHTML += `<span class="tick-item" style="color:${colors2[i]}"><i class="fas fa-star" style="font-size:.5rem"></i>${it}</span>`;
+  });
+})();
+
+// ══════════════════════════════════════════
+// ROLE SELECT → ONBOARDING
+// ══════════════════════════════════════════
+function selectRole(role) {
+  STATE.role = role; STATE.step = 0;
+  const r = ROLES[role];
+  document.getElementById('ob-title').textContent = r.label + ' ONBOARDING';
+  const badge = document.getElementById('ob-badge');
+  badge.textContent = r.label;
+  badge.style.cssText = `font-size:.65rem;letter-spacing:1px;padding:.3rem .8rem;border-radius:20px;font-weight:700;background:${r.badge.split(';')[0].replace('bg:','')};color:${r.badge.split(';')[1].replace('color:','')}`;
+  renderObStep();
+  goTo('onboarding');
+}
+
+const OB_STEPS = {
+  creator: [
+    {
+      title:'CREATIVE PROFILE', sub:'Tell us who you are',
+      fields:[
+        {label:'FULL NAME', type:'text', id:'ob-name', ph:'Your name'},
+        {label:'CREATIVE HANDLE', type:'text', id:'ob-handle', ph:'@yourstudio'},
+        {label:'YOUR CRAFT', type:'select', id:'ob-craft', opts:['Podcaster','Filmmaker','Musician','Content Creator','Brand','Other']}
+      ]
+    },
+    {
+      title:'YOUR STUDIO NEEDS', sub:'So we can match you perfectly',
+      fields:[
+        {label:'PRIMARY SERVICE', type:'select', id:'ob-svc', opts:['Podcast Studio','Virtual Production','Creative Jamming','Merch Printing','Networking Events','Internship']},
+        {label:'TYPICAL SESSION', type:'select', id:'ob-sess', opts:['Half Day (4hrs)','Full Day (8hrs)','Multi-Day']},
+        {label:'MONTHLY BUDGET (₹)', type:'number', id:'ob-budget', ph:'e.g. 25000'}
+      ]
+    },
+    {
+      title:'DISCOVERY', sub:'How should we show you spaces?',
+      fields:[
+        {label:'PREFERRED LOCATION', type:'text', id:'ob-loc', ph:'Bengaluru, Karnataka'},
+        {label:'RADIUS (km)', type:'select', id:'ob-rad', opts:['5 km','10 km','25 km','50 km','Anywhere']},
+        {label:'NOTIFICATIONS', type:'select', id:'ob-notif', opts:['All bids & updates','Bid responses only','Weekly digest']}
+      ]
+    }
+  ],
+  space: [
+    {
+      title:'YOUR PROPERTY', sub:'List your space in the ecosystem',
+      fields:[
+        {label:'OWNER NAME', type:'text', id:'ob-name', ph:'Full name'},
+        {label:'PROPERTY NAME', type:'text', id:'ob-prop', ph:'e.g. The Creative Loft'},
+        {label:'PROPERTY TYPE', type:'select', id:'ob-ptype', opts:['Commercial','Warehouse','Bungalow','Terrace','Mall Unit','Other']}
+      ]
+    },
+    {
+      title:'SPACE DETAILS', sub:'Help creators find your space',
+      fields:[
+        {label:'LOCATION', type:'text', id:'ob-loc', ph:'Full address'},
+        {label:'AREA (sq ft)', type:'number', id:'ob-area', ph:'e.g. 2500'},
+        {label:'BASE PRICE / DAY (₹)', type:'number', id:'ob-price', ph:'e.g. 8000'}
+      ]
+    },
+    {
+      title:'PARTNERSHIP', sub:'Choose how you want to work',
+      fields:[
+        {label:'PARTNERSHIP MODEL', type:'select', id:'ob-model', opts:['Revenue Share (30%)','Fixed Lease','Joint Venture','Flexible / Negotiate']},
+        {label:'MINIMUM BOOKING', type:'select', id:'ob-min', opts:['Half Day','Full Day','2+ Days','Weekly']},
+        {label:'SERVICES OFFERED', type:'select', id:'ob-svcs', opts:['Raw Space Only','With Basic Equipment','Full Studio Setup','Premium AV Package']}
+      ]
+    }
+  ],
+  provider: [
+    {
+      title:'SERVICE PROFILE', sub:'Join the IPNOTEC provider network',
+      fields:[
+        {label:'PROVIDER NAME', type:'text', id:'ob-name', ph:'Your name / brand'},
+        {label:'COMPANY / STUDIO', type:'text', id:'ob-co', ph:'Studio name (optional)'},
+        {label:'PRIMARY SERVICE', type:'select', id:'ob-svc', opts:['Podcast Studio','Virtual Production','Creative Jamming','Merch Printing','Networking Events','Internship Program']}
+      ]
+    },
+    {
+      title:'YOUR OFFERING', sub:'What do you bring to creators?',
+      fields:[
+        {label:'EXPERIENCE (years)', type:'number', id:'ob-exp', ph:'e.g. 5'},
+        {label:'BASE RATE / SESSION (₹)', type:'number', id:'ob-rate', ph:'e.g. 3003'},
+        {label:'AVAILABILITY', type:'select', id:'ob-avail', opts:['Weekdays','Weekends','Both','On Demand']}
+      ]
+    },
+    {
+      title:'VERIFICATION', sub:'Build trust with creators',
+      fields:[
+        {label:'PORTFOLIO LINK', type:'text', id:'ob-port', ph:'instagram / behance / link'},
+        {label:'GSTIN (optional)', type:'text', id:'ob-gst', ph:'GST number'},
+        {label:'PAYMENT PREFERENCE', type:'select', id:'ob-pay', opts:['UPI','Bank Transfer','Both']}
+      ]
+    }
+  ],
+  investor: [
+    {
+      title:'INVESTOR PROFILE', sub:'Access the IPNOTEC deal flow',
+      fields:[
+        {label:'FULL NAME', type:'text', id:'ob-name', ph:'Your name'},
+        {label:'FUND / FIRM', type:'text', id:'ob-fund', ph:'e.g. Accel / Angel'},
+        {label:'INVESTOR TYPE', type:'select', id:'ob-itype', opts:['Angel Investor','VC Fund','Family Office','Corporate','HNI','Strategic Partner']}
+      ]
+    },
+    {
+      title:'INVESTMENT THESIS', sub:'So we can match the right deals',
+      fields:[
+        {label:'TICKET SIZE (₹ Lakhs)', type:'select', id:'ob-ticket', opts:['1-5L','5-25L','25L-1Cr','1Cr+']},
+        {label:'SECTOR FOCUS', type:'select', id:'ob-sector', opts:['Creative Tech','Real Estate','IoT & Hardware','Media & Content','All Sectors']},
+        {label:'STAGE PREFERENCE', type:'select', id:'ob-stage', opts:['Pre-seed','Seed','Series A','Growth']}
+      ]
+    },
+    {
+      title:'ACCESS LEVEL', sub:'Customize your dashboard',
+      fields:[
+        {label:'PREFERRED VIEW', type:'select', id:'ob-view', opts:['Portfolio Overview','Live Deal Flow','Revenue Analytics','All']},
+        {label:'MEETING PREFERENCE', type:'select', id:'ob-meet', opts:['In-person','Virtual','Either']},
+        {label:'CONTACT', type:'text', id:'ob-contact', ph:'Email or phone'}
+      ]
+    }
+  ]
+};
+
+function renderObStep() {
+  const steps = OB_STEPS[STATE.role];
+  const total = steps.length;
+  const s = steps[STATE.step];
+  document.getElementById('ob-prog').style.width = `${((STATE.step+1)/total)*100}%`;
+  document.getElementById('ob-next-btn').textContent = STATE.step === total-1 ? 'LAUNCH →' : 'CONTINUE →';
+  let html = `<div class="ob-step active"><h3>${s.title}</h3><p>${s.sub}</p>`;
+  s.fields.forEach(f => {
+    html += `<div class="field"><label>${f.label}</label>`;
+    if (f.type === 'select') {
+      html += `<select id="${f.id}"><option value="">Select...</option>${f.opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+    } else {
+      html += `<input type="${f.type}" id="${f.id}" placeholder="${f.ph||''}">`;
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  document.getElementById('ob-body').innerHTML = html;
+}
+
+function obNext() {
+  const steps = OB_STEPS[STATE.role];
+  // Grab name if on first step
+  const nameEl = document.getElementById('ob-name');
+  if (nameEl && nameEl.value) STATE.name = nameEl.value.split(' ')[0];
+  if (STATE.step < steps.length - 1) {
+    STATE.step++;
+    renderObStep();
+  } else {
+    launchDashboard();
+  }
+}
+
+// ══════════════════════════════════════════
+// DASHBOARD
+// ══════════════════════════════════════════
+function launchDashboard() {
+  const r = ROLES[STATE.role];
+  // Avatar
+  const av = document.getElementById('dash-avatar');
+  av.textContent = (STATE.name || 'U')[0].toUpperCase();
+  av.style.background = `linear-gradient(135deg,${r.color},#8F00F0)`;
+  // Render role dashboard
+  renderDashboard();
+  goTo('dashboard');
+}
+
+const DASH_CONFIGS = {
+  creator:  { tabs:['DISCOVER','CALENDAR','MY BIDS'], nav:[{i:'fa-compass',l:'DISCOVER'},{i:'fa-calendar',l:'CALENDAR'},{i:'fa-gavel',l:'BIDS'},{i:'fa-user',l:'PROFILE'}] },
+  space:    { tabs:['OVERVIEW','MY SPACES','BIDS IN'], nav:[{i:'fa-chart-bar',l:'OVERVIEW'},{i:'fa-building',l:'SPACES'},{i:'fa-inbox',l:'BIDS'},{i:'fa-cog',l:'SETTINGS'}] },
+  provider: { tabs:['SERVICES','CALENDAR','EARNINGS'], nav:[{i:'fa-tools',l:'SERVICES'},{i:'fa-calendar',l:'CALENDAR'},{i:'fa-wallet',l:'EARNINGS'},{i:'fa-user',l:'PROFILE'}] },
+  investor: { tabs:['PIPELINE','METRICS','PORTFOLIO'], nav:[{i:'fa-fire',l:'PIPELINE'},{i:'fa-chart-line',l:'METRICS'},{i:'fa-briefcase',l:'PORTFOLIO'},{i:'fa-user',l:'PROFILE'}] }
+};
+
+function renderDashboard() {
+  const cfg = DASH_CONFIGS[STATE.role];
+  // Tabs
+  const tabsEl = document.getElementById('dash-tabs');
+  tabsEl.innerHTML = cfg.tabs.map((t,i) =>
+    `<button class="dtab${i===0?' active':''}" onclick="switchTab(${i})">${t}</button>`
+  ).join('');
+  // Bottom nav
+  const navEl = document.getElementById('bottom-nav');
+  navEl.innerHTML = cfg.nav.map((n,i) =>
+    `<div class="bnav-item${i===0?' active':''}" onclick="switchNav(${i})"><i class="fas ${n.i}"></i><span>${n.l}</span></div>`
+  ).join('');
+  // Content
+  renderTabContent(0);
+}
+
+function switchTab(i) {
+  STATE.currentTab = i;
+  document.querySelectorAll('.dtab').forEach((t,j) => t.classList.toggle('active',i===j));
+  renderTabContent(i);
+}
+
+function switchNav(i) {
+  STATE.currentNav = i;
+  document.querySelectorAll('.bnav-item').forEach((n,j) => n.classList.toggle('active',i===j));
+  switchTab(i);
+}
+
+function renderTabContent(tab) {
+  const fn = { creator: renderCreatorTab, space: renderSpaceTab, provider: renderProviderTab, investor: renderInvestorTab }[STATE.role];
+  fn(tab);
+}
+
+// ══════════════════════════════════════════
+// CREATOR TABS
+// ══════════════════════════════════════════
+function renderCreatorTab(tab) {
+  const el = document.getElementById('dash-content');
+  if (tab === 0) el.innerHTML = renderCreatorDiscover();
+  else if (tab === 1) el.innerHTML = renderCreatorCalendar();
+  else if (tab === 2) el.innerHTML = renderCreatorBids();
+  else el.innerHTML = renderProfile();
+}
+
+function renderCreatorDiscover() {
+  return `
+  <div style="margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between">
+    <span style="font-size:.75rem;color:rgba(255,255,255,.4)">Hey ${STATE.name||'Creator'} 👋</span>
+    <span class="chip" style="background:rgba(0,176,240,.15);color:#00B0F0;font-size:.62rem"><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
+  </div>
+  <div class="sec-label">MAP DISCOVERY</div>
+  <div class="map-container">
+    <div class="map-bg"></div>
+    <div class="map-grid"></div>
+    <svg class="map-roads" viewBox="0 0 430 220" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,110 Q100,80 215,110 T430,100" stroke="rgba(255,255,255,.06)" stroke-width="8" fill="none"/>
+      <path d="M120,0 Q130,100 150,220" stroke="rgba(255,255,255,.05)" stroke-width="6" fill="none"/>
+      <path d="M280,0 Q270,100 300,220" stroke="rgba(255,255,255,.05)" stroke-width="6" fill="none"/>
+      <path d="M0,60 L430,70" stroke="rgba(255,255,255,.04)" stroke-width="4" fill="none"/>
+      <path d="M0,160 L430,150" stroke="rgba(255,255,255,.04)" stroke-width="4" fill="none"/>
+    </svg>
+    <div class="map-label"><i class="fas fa-map-marker-alt"></i> LIVE SPACES NEAR YOU</div>
+    <div class="map-pin" style="left:35%;top:45%" onclick="openBidModal(0)">
+      <div class="pin-dot" style="background:linear-gradient(135deg,#8F00F0,#00B0F0)">
+        <div class="pin-pulse"></div>
+        <i class="fas fa-microphone-alt"></i>
+      </div>
+    </div>
+    <div class="map-pin" style="left:60%;top:55%" onclick="openBidModal(1)">
+      <div class="pin-dot" style="background:linear-gradient(135deg,#45DE10,#00B0F0)">
+        <i class="fas fa-music"></i>
+      </div>
+    </div>
+    <div class="map-pin" style="left:75%;top:35%" onclick="openBidModal(2)">
+      <div class="pin-dot" style="background:linear-gradient(135deg,#FF6900,#FF000F)">
+        <i class="fas fa-users"></i>
+      </div>
+    </div>
+    <div class="map-user"></div>
+  </div>
+  <div class="sec-label">AVAILABLE SPACES</div>
+  <div class="space-cards">
+    ${SPACES.map((sp,i) => `
+    <div class="space-card" onclick="openBidModal(${i})">
+      <div class="space-img" style="background:${sp.bg}">
+        <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(143,0,240,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,0,240,.06) 1px,transparent 1px);background-size:20px 20px"></div>
+        <div class="space-img-label">${sp.name.toUpperCase()}</div>
+        <div class="space-badge" style="background:rgba(0,0,0,.5);border:1px solid ${sp.color};color:${sp.color}">OPEN FOR BIDS</div>
+      </div>
+      <div class="space-info">
+        <div class="space-name">${sp.name}</div>
+        <div class="space-meta">
+          <span><i class="fas fa-layer-group"></i>${sp.type}</span>
+          <span><i class="fas fa-ruler-combined"></i>${sp.area}</span>
+          <span><i class="fas fa-star" style="color:#FFF000"></i>${sp.rating}</span>
+        </div>
+        <div class="space-footer">
+          <div class="space-price">FROM ₹${sp.base.toLocaleString()}</div>
+          <button class="bid-btn">PLACE BID</button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderCreatorCalendar() {
+  return `
+  <div class="sec-label">BOOK A SLOT</div>
+  <div class="block-selector">
+    <div class="block-opt ${STATE.selectedBlock==='half'?'selected':''}" onclick="selectBlock('half',this)">
+      <i class="fas fa-sun"></i>
+      <span>HALF DAY</span>
+      <small>4 hours</small>
+    </div>
+    <div class="block-opt ${STATE.selectedBlock==='full'?'selected':''}" onclick="selectBlock('full',this)">
+      <i class="fas fa-moon"></i>
+      <span>FULL DAY</span>
+      <small>8 hours</small>
+    </div>
+  </div>
+  ${renderCalendar(SPACES[0].avail, SPACES[0].booked, SPACES[0].half)}
+  <div style="font-size:.75rem;color:rgba(255,255,255,.4);text-align:center;margin-top:.5rem">
+    Tap an available date, then place your bid
+  </div>
+  ${STATE.selectedDay ? `
+  <div style="margin-top:1rem;background:rgba(143,0,240,.1);border:1px solid rgba(143,0,240,.3);border-radius:14px;padding:1rem;display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-size:.75rem;color:var(--b);letter-spacing:1px">SELECTED</div>
+      <div style="font-weight:700;color:#fff;margin-top:.2rem">Mar ${STATE.selectedDay}, 2026 · ${STATE.selectedBlock==='half'?'Half Day':'Full Day'}</div>
+    </div>
+    <button class="bid-btn" onclick="openBidModal(0)">BID NOW</button>
+  </div>` : ''}`;
+}
+
+function renderCreatorBids() {
+  return `
+  <div class="sec-label">YOUR ACTIVE BIDS</div>
+  <div class="bids-list">
+    <div class="bid-item">
+      <div class="bid-item-top"><span class="bid-item-name">Studio Alpha</span><span class="bid-item-amount">₹9,500</span></div>
+      <div class="bid-item-meta">Mar 15 · Full Day · Podcast Studio</div>
+      <div><span class="chip" style="background:rgba(255,240,0,.1);color:#FFF000;border:1px solid rgba(255,240,0,.3)"><i class="fas fa-clock"></i> PENDING OWNER RESPONSE</span></div>
+    </div>
+    <div class="bid-item">
+      <div class="bid-item-top"><span class="bid-item-name">The Vault</span><span class="bid-item-amount">₹5,500</span></div>
+      <div class="bid-item-meta">Mar 12 · Half Day · Creative Jamming</div>
+      <div><span class="chip" style="background:rgba(69,222,16,.1);color:#45DE10;border:1px solid rgba(69,222,16,.3)"><i class="fas fa-check"></i> ACCEPTED</span></div>
+    </div>
+    <div class="bid-item">
+      <div class="bid-item-top"><span class="bid-item-name">Neon Lounge</span><span class="bid-item-amount">₹12,000</span></div>
+      <div class="bid-item-meta">Mar 8 · Full Day · Networking</div>
+      <div><span class="chip" style="background:rgba(255,105,0,.1);color:#FF6900;border:1px solid rgba(255,105,0,.3)"><i class="fas fa-reply"></i> COUNTER: ₹14,000</span></div>
+      <div class="bid-actions" style="margin-top:.8rem">
+        <button class="bid-accept" onclick="showToast('✅ Counter accepted!')">ACCEPT ₹14K</button>
+        <button class="bid-counter" onclick="openBidModal(2)">RE-BID</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+// SPACE OWNER TABS
+// ══════════════════════════════════════════
+function renderSpaceTab(tab) {
+  const el = document.getElementById('dash-content');
+  if (tab === 0) el.innerHTML = renderSpaceOverview();
+  else if (tab === 1) el.innerHTML = renderSpaceList();
+  else if (tab === 2) el.innerHTML = renderIncomingBids();
+  else el.innerHTML = renderProfile();
+}
+
+function renderSpaceOverview() {
+  return `
+  <div class="sec-label">EARNINGS SNAPSHOT</div>
+  <div class="stat-row">
+    <div class="stat-card" style="--sc1:#45DE10;--sc2:#00B0F0">
+      <i class="fas fa-rupee-sign stat-icon"></i>
+      <div class="stat-val" style="color:#45DE10">₹84K</div>
+      <div class="stat-lbl">THIS MONTH</div>
+    </div>
+    <div class="stat-card" style="--sc1:#8F00F0;--sc2:#FF6900">
+      <i class="fas fa-calendar-check stat-icon"></i>
+      <div class="stat-val">14</div>
+      <div class="stat-lbl">BOOKINGS</div>
+    </div>
+    <div class="stat-card" style="--sc1:#FFF000;--sc2:#FF6900">
+      <i class="fas fa-gavel stat-icon"></i>
+      <div class="stat-val" style="color:#FFF000">3</div>
+      <div class="stat-lbl">OPEN BIDS</div>
+    </div>
+    <div class="stat-card" style="--sc1:#FF000F;--sc2:#8F00F0">
+      <i class="fas fa-star stat-icon"></i>
+      <div class="stat-val" style="color:#FF6900">4.9</div>
+      <div class="stat-lbl">RATING</div>
+    </div>
+  </div>
+  <div class="sec-label">CALENDAR OVERVIEW</div>
+  ${renderCalendar(SPACES[0].avail, SPACES[0].booked, SPACES[0].half)}`;
+}
+
+function renderSpaceList() {
+  return `
+  <div class="sec-label">YOUR SPACES</div>
+  <div class="space-cards">
+    ${SPACES.map((sp,i) => `
+    <div class="space-card">
+      <div class="space-img" style="background:${sp.bg}">
+        <div class="space-img-label">${sp.name.toUpperCase()}</div>
+        <div class="space-badge" style="background:rgba(69,222,16,.2);border:1px solid rgba(69,222,16,.5);color:#45DE10">ACTIVE</div>
+      </div>
+      <div class="space-info">
+        <div class="space-name">${sp.name}</div>
+        <div class="space-meta">
+          <span><i class="fas fa-ruler-combined"></i>${sp.area}</span>
+          <span><i class="fas fa-star" style="color:#FFF000"></i>${sp.rating}</span>
+        </div>
+        <div class="space-footer">
+          <div class="space-price">BASE ₹${sp.base.toLocaleString()}/day</div>
+          <button class="bid-btn" style="background:rgba(143,0,240,.2);border:1px solid rgba(143,0,240,.4)" onclick="showToast('📋 Edit coming soon!')">EDIT</button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div style="margin-top:1rem">
+    <button class="ob-btn" onclick="showToast('➕ List new space flow!')">+ ADD NEW SPACE</button>
+  </div>`;
+}
+
+function renderIncomingBids() {
+  return `
+  <div class="sec-label">INCOMING BIDS</div>
+  <div class="bids-list">
+    ${SAMPLE_BIDS.map((b,i) => `
+    <div class="bid-item">
+      <div class="bid-item-top">
+        <span class="bid-item-name">${b.creator}</span>
+        <span class="bid-item-amount">₹${b.amount.toLocaleString()}</span>
+      </div>
+      <div class="bid-item-meta">${b.service} · ${b.date} · ${b.block}</div>
+      <div style="font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:.8rem">Base rate: ₹${b.base.toLocaleString()} | Bid: ${b.amount>=b.base?'<span style="color:#45DE10">Above Base ✓':'<span style="color:#FF6900">Below Base ⚡'}</span></div>
+      <div class="bid-actions">
+        <button class="bid-accept" onclick="showToast('✅ Bid accepted from ${b.creator}!')">ACCEPT</button>
+        <button class="bid-counter" onclick="showToast('💬 Counter bid modal!')">COUNTER</button>
+        <button class="bid-decline" onclick="showToast('❌ Bid declined')">DECLINE</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+// PROVIDER TABS
+// ══════════════════════════════════════════
+function renderProviderTab(tab) {
+  const el = document.getElementById('dash-content');
+  if (tab === 0) el.innerHTML = renderProviderServices();
+  else if (tab === 1) el.innerHTML = renderProviderCalendar();
+  else if (tab === 2) el.innerHTML = renderProviderEarnings();
+  else el.innerHTML = renderProfile();
+}
+
+function renderProviderServices() {
+  return `
+  <div class="sec-label">YOUR SERVICES</div>
+  <div class="service-cards">
+    ${SERVICES.map(s => `
+    <div class="svc-card" style="--sc1:${s.sc1};--sc2:${s.sc2}" onclick="openServiceBid(${JSON.stringify(s).replace(/"/g,'&quot;')})">
+      <div class="svc-top">
+        <div class="svc-icon" style="background:rgba(${hexToRgb(s.sc1)},.15);color:${s.sc1}">
+          <i class="fas ${s.icon}"></i>
+        </div>
+        <div>
+          <div class="svc-title">${s.name}</div>
+          <div class="svc-subtitle">${s.desc}</div>
+        </div>
+      </div>
+      <div class="svc-row">
+        <div class="svc-price">FROM ₹${s.base.toLocaleString()}</div>
+        <div style="display:flex;align-items:center;gap:.5rem">
+          <span class="chip" style="background:rgba(69,222,16,.1);color:#45DE10;border:1px solid rgba(69,222,16,.3)">ACTIVE</span>
+          <i class="fas fa-chevron-right" style="color:rgba(255,255,255,.2);font-size:.8rem"></i>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function renderProviderCalendar() {
+  return `
+  <div class="sec-label">YOUR AVAILABILITY</div>
+  <div style="margin-bottom:1rem">
+    <div class="block-selector">
+      <div class="block-opt selected">
+        <i class="fas fa-sun"></i><span>HALF DAY</span><small>₹ Base ÷ 2</small>
+      </div>
+      <div class="block-opt">
+        <i class="fas fa-moon"></i><span>FULL DAY</span><small>Full rate</small>
+      </div>
+    </div>
+  </div>
+  ${renderCalendar([3,5,7,9,11,13,15,17,19,21,23,25,27],[2,8,16,24],[4,10,18])}
+  <div class="sec-label" style="margin-top:1.2rem">INCOMING REQUESTS</div>
+  <div class="bids-list">
+    <div class="bid-item">
+      <div class="bid-item-top"><span class="bid-item-name">Podcast Session</span><span class="bid-item-amount">₹1,500</span></div>
+      <div class="bid-item-meta">Mar 15 · Half Day · Arjun Studios</div>
+      <div class="bid-actions">
+        <button class="bid-accept" onclick="showToast('✅ Session confirmed!')">CONFIRM</button>
+        <button class="bid-counter" onclick="showToast('💬 Counter sent!')">COUNTER</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderProviderEarnings() {
+  return `
+  <div class="prv-earnings">
+    <div class="prv-earn-val">₹1,24,500</div>
+    <div class="prv-earn-lbl">TOTAL EARNED THIS QUARTER</div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card" style="--sc1:#45DE10;--sc2:#00B0F0">
+      <div class="stat-val" style="color:#45DE10">28</div>
+      <div class="stat-lbl">SESSIONS</div>
+    </div>
+    <div class="stat-card" style="--sc1:#8F00F0;--sc2:#00B0F0">
+      <div class="stat-val" style="color:#8F00F0">4.8★</div>
+      <div class="stat-lbl">RATING</div>
+    </div>
+    <div class="stat-card" style="--sc1:#FFF000;--sc2:#FF6900">
+      <div class="stat-val" style="color:#FFF000">92%</div>
+      <div class="stat-lbl">ACCEPT RATE</div>
+    </div>
+    <div class="stat-card" style="--sc1:#FF6900;--sc2:#FF000F">
+      <div class="stat-val" style="color:#FF6900">₹4.4K</div>
+      <div class="stat-lbl">AVG BID</div>
+    </div>
+  </div>
+  <div class="sec-label">SERVICE BREAKDOWN</div>
+  ${SERVICES.map((s,i) => `
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.9rem;margin-bottom:.7rem;display:flex;align-items:center;gap:1rem">
+    <div style="width:36px;height:36px;border-radius:10px;background:rgba(${hexToRgb(s.sc1)},.15);color:${s.sc1};display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0"><i class="fas ${s.icon}"></i></div>
+    <div style="flex:1">
+      <div style="font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.2rem">${s.name}</div>
+      <div style="height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden">
+        <div style="height:100%;width:${[65,80,45,30,25,50][i]}%;background:linear-gradient(90deg,${s.sc1},${s.sc2});border-radius:2px"></div>
+      </div>
+    </div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:.8rem;color:${s.sc1};font-weight:700">${[65,80,45,30,25,50][i]}%</div>
+  </div>`).join('')}`;
+}
+
+// ══════════════════════════════════════════
+// INVESTOR TABS
+// ══════════════════════════════════════════
+function renderInvestorTab(tab) {
+  const el = document.getElementById('dash-content');
+  if (tab === 0) el.innerHTML = renderInvestorPipeline();
+  else if (tab === 1) el.innerHTML = renderInvestorMetrics();
+  else if (tab === 2) el.innerHTML = renderInvestorPortfolio();
+  else el.innerHTML = renderProfile();
+}
+
+function renderInvestorPipeline() {
+  const deals = [
+    { name:'IPNOTEC STUDIOS – Phase 2', stage:'Seed', ask:'₹50L', roi:'3.2x', color:'#8F00F0', icon:'fa-film' },
+    { name:'CLUBICLES – Coworking Agg.', stage:'Pre-Seed', ask:'₹25L', roi:'4.1x', color:'#00B0F0', icon:'fa-building' },
+    { name:'QNX SmartWatch Division', stage:'Series A', ask:'₹2Cr', roi:'6.5x', color:'#45DE10', icon:'fa-clock' },
+    { name:'IPNOTEC IoT Platform', stage:'Seed', ask:'₹75L', roi:'5.0x', color:'#FF6900', icon:'fa-wifi' }
+  ];
+  return `
+  <div class="invest-hero">
+    <h3>LIVE DEAL FLOW</h3>
+    <p>Curated opportunities across the IPNOTEC ecosystem. All deals are pre-vetted with data room access.</p>
+  </div>
+  <div class="sec-label">ACTIVE OPPORTUNITIES</div>
+  <div class="pipeline-list">
+    ${deals.map(d => `
+    <div class="pipeline-item">
+      <div class="pipeline-icon" style="background:rgba(${hexToRgb(d.color)},.15);color:${d.color}">
+        <i class="fas ${d.icon}"></i>
+      </div>
+      <div class="pipeline-info">
+        <div class="pipeline-name">${d.name}</div>
+        <div class="pipeline-meta">${d.stage} · Ask ${d.ask}</div>
+      </div>
+      <div>
+        <div class="pipeline-roi" style="color:${d.color}">${d.roi}</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.3);text-align:right">PROJ. ROI</div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div style="margin-top:1rem">
+    <button class="ob-btn" onclick="showToast('📊 Full data room access!')">REQUEST DATA ROOM →</button>
+  </div>`;
+}
+
+function renderInvestorMetrics() {
+  return `
+  <div class="sec-label">PORTFOLIO METRICS</div>
+  <div class="invest-metrics">
+    <div class="invest-metric"><div class="invest-val" style="color:#45DE10">₹2.1Cr</div><div class="invest-lbl">DEPLOYED</div></div>
+    <div class="invest-metric"><div class="invest-val" style="color:#00B0F0">4.2x</div><div class="invest-lbl">AVG ROI</div></div>
+    <div class="invest-metric"><div class="invest-val" style="color:#FFF000">6</div><div class="invest-lbl">PORTFOLIO COS</div></div>
+    <div class="invest-metric"><div class="invest-val" style="color:#FF6900">₹8.8Cr</div><div class="invest-lbl">PORTFOLIO VAL</div></div>
+  </div>
+  <div class="sec-label">REVENUE STREAMS</div>
+  ${[['Studio Rentals','40%','#8F00F0'],['Creative Events','25%','#00B0F0'],['Merchandise','15%','#45DE10'],['Internships','10%','#FFF000'],['Memberships','10%','#FF6900']].map(([l,p,c]) => `
+  <div style="margin-bottom:.9rem">
+    <div style="display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.6);margin-bottom:.4rem"><span>${l}</span><span style="color:${c};font-weight:700">${p}</span></div>
+    <div style="height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden">
+      <div style="height:100%;width:${p};background:${c};border-radius:3px;box-shadow:0 0 8px ${c}40"></div>
+    </div>
+  </div>`).join('')}`;
+}
+
+function renderInvestorPortfolio() {
+  return `
+  <div class="sec-label">YOUR HOLDINGS</div>
+  <div style="display:flex;flex-direction:column;gap:.8rem">
+    ${[
+      {name:'IPNOTEC STUDIOS',eq:'12%',val:'₹38L',chg:'+18%',color:'#8F00F0'},
+      {name:'CLUBICLES',eq:'8%',val:'₹15L',chg:'+31%',color:'#00B0F0'},
+      {name:'QNX SMARTWATCH',eq:'5%',val:'₹22L',chg:'+55%',color:'#45DE10'}
+    ].map(h => `
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:.82rem;color:${h.color};letter-spacing:1px">${h.name}</div>
+          <div style="font-size:.72rem;color:rgba(255,255,255,.4);margin-top:.2rem">Equity: ${h.eq}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Orbitron',sans-serif;font-size:.9rem;color:#fff">${h.val}</div>
+          <div style="font-size:.72rem;color:#45DE10;margin-top:.2rem">${h.chg} ↑</div>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ══════════════════════════════════════════
+// CALENDAR
+// ══════════════════════════════════════════
+function renderCalendar(avail, booked, half) {
+  const m = STATE.calMonth, y = STATE.calYear;
+  const first = new Date(y,m,1).getDay();
+  const total = new Date(y,m+1,0).getDate();
+  const today = new Date().getDate();
+  let html = `
+  <div class="cal-container">
+    <div class="cal-nav">
+      <button onclick="calPrev()"><i class="fas fa-chevron-left"></i></button>
+      <span class="cal-month">${MONTHS[m].toUpperCase()} ${y}</span>
+      <button onclick="calNext()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="cal-days-header">${DAYS.map(d=>`<div class="cal-day-name">${d}</div>`).join('')}</div>
+    <div class="cal-days">`;
+  for (let i=0;i<first;i++) html+=`<div class="cal-day empty"></div>`;
+  for (let d=1;d<=total;d++) {
+    let cls = 'cal-day';
+    if (booked.includes(d)) cls+=' booked';
+    else if (avail.includes(d)) cls+=' available';
+    else if (half.includes(d)) cls+=' half-booked';
+    if (d===today && m===new Date().getMonth()) cls+=' today';
+    if (STATE.selectedDay===d) cls+=' selected';
+    html+=`<div class="${cls}" onclick="selectDay(${d},this)">${d}</div>`;
+  }
+  html += `</div>
+    <div class="cal-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(69,222,16,.4);border:1px solid rgba(69,222,16,.5)"></div>Available</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(255,105,0,.3);border:1px solid rgba(255,105,0,.4)"></div>Half booked</div>
+      <div class="leg-item"><div class="leg-dot" style="background:rgba(255,0,15,.2);border:1px solid rgba(255,0,15,.2)"></div>Booked</div>
+      <div class="leg-item"><div class="leg-dot" style="border:1px solid var(--v)"></div>Today</div>
+    </div>
+  </div>`;
+  return html;
+}
+
+function calPrev() {
+  if (STATE.calMonth === 0) { STATE.calMonth=11; STATE.calYear--; }
+  else STATE.calMonth--;
+  renderTabContent(STATE.currentTab);
+}
+function calNext() {
+  if (STATE.calMonth === 11) { STATE.calMonth=0; STATE.calYear++; }
+  else STATE.calMonth++;
+  renderTabContent(STATE.currentTab);
+}
+function selectDay(d, el) {
+  if (el.classList.contains('booked')) return;
+  STATE.selectedDay = d;
+  renderTabContent(STATE.currentTab);
+}
+function selectBlock(type, el) {
+  STATE.selectedBlock = type;
+  document.querySelectorAll('.block-opt').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ══════════════════════════════════════════
+// BID MODAL
+// ══════════════════════════════════════════
+function openBidModal(idx) {
+  const sp = SPACES[idx];
+  const halfBase = Math.round(sp.base/2);
+  document.getElementById('bm-title').textContent = `BID FOR ${sp.name.toUpperCase()}`;
+  document.getElementById('bm-sub').textContent = `${sp.type} · ${STATE.selectedBlock==='half'?'Half Day':'Full Day'}`;
+  document.getElementById('bm-context').innerHTML = `
+    <div class="bid-context-row"><span class="bid-label">SPACE</span><span class="bid-value">${sp.name}</span></div>
+    <div class="bid-context-row"><span class="bid-label">DATE</span><span class="bid-value">${STATE.selectedDay ? 'Mar '+STATE.selectedDay+', 2026' : 'Select on calendar'}</span></div>
+    <div class="bid-context-row"><span class="bid-label">BLOCK</span><span class="bid-value">${STATE.selectedBlock==='half'?'Half Day (4hrs)':'Full Day (8hrs)'}</span></div>
+    <div class="bid-context-row"><span class="bid-label">OWNER'S BASE</span><span class="bid-value" style="color:var(--v)">₹${(STATE.selectedBlock==='half'?halfBase:sp.base).toLocaleString()}</span></div>`;
+  const base = STATE.selectedBlock==='half' ? halfBase : sp.base;
+  document.getElementById('bm-amount').value = base;
+  document.getElementById('bm-presets').innerHTML = [
+    Math.round(base*0.8), base, Math.round(base*1.1), Math.round(base*1.25)
+  ].map(v => `<div class="bid-preset" onclick="document.getElementById('bm-amount').value=${v}">₹${(v/1000).toFixed(1)}K</div>`).join('');
+  document.getElementById('bid-modal').classList.add('open');
+}
+
+function openServiceBid(s) {
+  document.getElementById('bm-title').textContent = `BID FOR ${s.name.toUpperCase()}`;
+  document.getElementById('bm-sub').textContent = s.desc;
+  document.getElementById('bm-context').innerHTML = `
+    <div class="bid-context-row"><span class="bid-label">SERVICE</span><span class="bid-value">${s.name}</span></div>
+    <div class="bid-context-row"><span class="bid-label">SESSION TYPE</span><span class="bid-value">Half / Full Day</span></div>
+    <div class="bid-context-row"><span class="bid-label">BASE RATE</span><span class="bid-value" style="color:var(--v)">₹${s.base.toLocaleString()}</span></div>`;
+  document.getElementById('bm-amount').value = s.base;
+  document.getElementById('bm-presets').innerHTML = [
+    Math.round(s.base*.85), s.base, Math.round(s.base*1.15), Math.round(s.base*1.3)
+  ].map(v => `<div class="bid-preset" onclick="document.getElementById('bm-amount').value=${v}">₹${v>=1000?(v/1000).toFixed(1)+'K':v}</div>`).join('');
+  document.getElementById('bid-modal').classList.add('open');
+}
+
+function closeBidModal(e) {
+  if (!e || e.target.id==='bid-modal' || e.currentTarget.className==='close-modal') {
+    document.getElementById('bid-modal').classList.remove('open');
+  }
+}
+
+function submitBid() {
+  const amt = document.getElementById('bm-amount').value;
+  if (!amt || amt <= 0) { showToast('Enter a valid bid amount!', true); return; }
+  document.getElementById('bid-modal').classList.remove('open');
+  document.getElementById('success-title').textContent = '🎯 BID SUBMITTED!';
+  document.getElementById('success-sub').innerHTML = `Your bid of <strong style="color:var(--v)">₹${parseInt(amt).toLocaleString()}</strong> has been sent.<br>The owner will respond within 2 hours.`;
+  goTo('success');
+}
+
+// ══════════════════════════════════════════
+// PROFILE
+// ══════════════════════════════════════════
+function renderProfile() {
+  const r = ROLES[STATE.role];
+  return `
+  <div style="text-align:center;padding:1.5rem 0">
+    <div style="width:80px;height:80px;border-radius:24px;background:linear-gradient(135deg,${r.color},#8F00F0);display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff;margin:0 auto 1rem;box-shadow:0 0 20px ${r.color}40">${(STATE.name||'U')[0]}</div>
+    <div style="font-family:'Orbitron',sans-serif;font-size:1rem;color:#fff;letter-spacing:2px">${STATE.name||'CREATIVE'}</div>
+    <div class="chip" style="background:rgba(${hexToRgb(r.color)},.15);color:${r.color};border:1px solid rgba(${hexToRgb(r.color)},.3);margin-top:.5rem">${r.label}</div>
+  </div>
+  <div class="divider"></div>
+  ${[['fa-bell','Notifications','Manage alerts'],['fa-shield-alt','Verification','KYC & documents'],['fa-credit-card','Payments','UPI & bank details'],['fa-headset','Support','Chat with team'],['fa-sign-out-alt','Log Out','Return to role select']].map(([ic,t,s],i) => `
+  <div style="display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="${i===4?`goTo('roleSelect')`:`showToast('⚙️ ${t} settings!')`}">
+    <div style="width:38px;height:38px;border-radius:12px;background:var(--card);display:flex;align-items:center;justify-content:center;color:${r.color};font-size:.9rem"><i class="fas ${ic}"></i></div>
+    <div style="flex:1"><div style="font-size:.9rem;font-weight:600;color:#fff">${t}</div><div style="font-size:.72rem;color:rgba(255,255,255,.3)">${s}</div></div>
+    <i class="fas fa-chevron-right" style="color:rgba(255,255,255,.2);font-size:.8rem"></i>
+  </div>`).join('')}`;
+}
+
+// ══════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════
+function hexToRgb(hex) {
+  const r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return r ? `${parseInt(r[1],16)},${parseInt(r[2],16)},${parseInt(r[3],16)}` : '143,0,240';
+}
+</script>
+</body>
+</html>
